@@ -50,4 +50,4 @@ export function groupTotals(expenses) {
 }
 
 export function monthKey(date) { return String(date).slice(0, 7); }
-export function makeId() { return globalThis.crypto?.randomUUID?.() || \`bb-\${Date.now()}-\${Math.random().toString(16).slice(2)}\`; }
+export function makeId() { return globalThis.crypto?.randomUUID?.() || 'bb-' + Date.now() + '-' + Math.random().toString(16).slice(2); }
