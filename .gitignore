@@ -1,0 +1,14 @@
+# Local data and generated output
+.blood/
+blood.db/
+data/
+*.sqlite
+*.sqlite3
+*.db
+build/
+dist/
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.idea/
