@@ -1,45 +1,52 @@
 # BloodBudget
 
-A small, local-first expense-tracking experiment built to learn the [Blood programming language](https://blood-lang.org/).
+A mobile-friendly, local-first expense tracker and a learning project for the [Blood programming language](https://blood-lang.org/).
 
-> **Status:** Early learning scaffold. Not a finished finance app. Do not enter real financial information yet.
+> **Experimental:** this is not financial software. Use fictional/test amounts until you have reviewed the code and backup process. The repository is public, so never commit personal financial records or secrets.
 
-## Goals
+## Open the app
 
-- Learn Blood syntax, tests, compiler diagnostics, and incremental checks.
-- Model expense validation and totals with small, testable functions.
-- Add local persistence and a simple user interface only after the core is verified.
-- Compare the development experience with a small TypeScript implementation later.
+The web interface is a static browser app designed for Vercel. It has no account, backend, or cloud sync. Expenses and the monthly budget are saved in the browser's local storage on the device where they were entered.
 
-## Current scope
+## Features
 
-The first milestone is deliberately small: a tested core for validating positive expense amounts and totaling a collection of amounts. No network access, accounts, passwords, cloud sync, or external database.
+- Add, edit, and delete expenses.
+- Categorise spending across food, transport, shopping, bills, health, home, education, entertainment, and other.
+- Monthly spending, today's total, and daily average.
+- Monthly category breakdown and a configurable monthly budget.
+- Search transactions and filter by category, month, last 7 days, last 30 days, or all time.
+- Export a CSV and download/restore a JSON backup.
+- Responsive phone and desktop layout, plus an offline app shell.
 
-## Requirements
+## Run locally
 
-Install Blood using the official instructions at https://blood-lang.org/ . The upstream project is pre-alpha, so expect syntax and tooling to change.
-
-## Run
-
-From this repository:
+This app has no build step or third-party runtime dependencies. Serve the repository root with any static server, for example:
 
 ```sh
-blood --version
-blood test
-blood check
-blood lint
+python3 -m http.server 8080
 ```
 
-If your installed Blood version reports a syntax or toolchain issue, capture the full diagnostic before changing code. Do not treat an unverified build as passing.
+Then open http://localhost:8080.
 
-## Planned milestones
+Run the JavaScript core tests with:
 
-1. **Core model** — validation and totals with tests.
-2. **Persistence** — local-only storage with safe file handling and tests.
-3. **CLI** — add/list/summary commands.
-4. **UX** — optional lightweight interface.
-5. **Evaluation** — compare correctness, iteration speed, binary size, startup, and memory against a TypeScript baseline.
+```sh
+npm test
+```
 
-## Safety
+## Deploy on Vercel
 
-This is an educational prototype, not financial software. Keep test data fictional. Do not commit personal spending records, credentials, API keys, or other secrets.
+Import `jnrprince773-glitch/BloodBudget` as a static/Other project. There is no build command; use the repository root as the output directory. Git-connected Vercel projects can deploy new commits automatically.
+
+## Data and privacy
+
+- Local storage is specific to this browser profile and device. Clearing browser data can erase expenses.
+- CSV export is for spreadsheets; JSON backup can be restored on this or another browser.
+- Backups contain your transaction details. Store them privately.
+- No server receives your expenses in this version.
+
+## Blood language experiment
+
+`main.blood` is the small Blood-language core experiment. The visible web application currently uses a tested JavaScript core in `core.js`; it is **not yet wired to compiled Blood/WebAssembly**. Keep these layers distinct until a Blood toolchain is available and a WASM/API integration is compiled and tested. Blood is pre-alpha, so pin the compiler version for reproducible work.
+
+When Blood is available, run `blood test`, `blood check`, and `blood lint` before extending the Blood implementation. Do not report those checks as passing until they have actually run.
