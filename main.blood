@@ -1,0 +1,32 @@
+// BloodBudget's first milestone: a tiny, testable expense core.
+// Amounts are represented as integer minor units (for example, cents).
+
+pub fn valid_amount(amount: i64) -> bool {
+    amount > 0
+}
+
+pub fn total_amounts(amounts: [i64]) -> i64 {
+    let mut total: i64 = 0
+    for amount in amounts {
+        total += amount
+    }
+    total
+}
+
+test "positive expense amounts are valid" {
+    assert valid_amount(1)
+    assert valid_amount(2500)
+}
+
+test "zero and negative amounts are invalid" {
+    assert !valid_amount(0)
+    assert !valid_amount(-1)
+}
+
+test "empty expense list totals zero" {
+    assert total_amounts([]) == 0
+}
+
+test "expense amounts are added exactly" {
+    assert total_amounts([125, 250, 75]) == 450
+}
