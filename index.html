@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0b16">
+  <meta name="description" content="BloodBudget — a private, local-first expense tracker." />
+  <title>BloodBudget — money, made clear</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="BloodBudget home">
+        <span class="brand-mark">B<span>·</span></span>
+        <span><strong>blood<span>budget</span></strong><small>PERSONAL FINANCE</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span>Overview</a>
+        <a class="nav-link" href="#transactions"><span class="nav-icon">↕</span>Transactions</a>
+        <a class="nav-link" href="#insights"><span class="nav-icon">◌</span>Insights</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon">◈</span><div><strong>Your data stays here</strong><p>Saved only in this browser. No account or cloud sync.</p></div></div>
+        <div class="version">BLOODBUDGET <span>·</span> EXPERIMENT 01</div>
+      </div>
+    </aside>
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">B<span>·</span></span><strong>blood<span>budget</span></strong></div>
+        <div class="breadcrumb">Your money <span>/</span> <strong>Overview</strong></div>
+        <div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="button primary top-add" id="openAddTop" type="button"><span>＋</span> Add expense</button></div>
+      </header>
+      <section class="page-heading">
+        <div><div class="eyebrow">YOUR FINANCIAL SNAPSHOT</div><h1>Good day. <span>Stay in control.</span></h1><p>A clearer view of where your money goes.</p></div>
+        <div class="month-control"><button class="icon-button" id="prevMonth" aria-label="Previous month">‹</button><strong id="monthTitle"></strong><button class="icon-button" id="nextMonth" aria-label="Next month">›</button><button class="text-button" id="thisMonth">Today</button></div>
+      </section>
+      <section class="stats-grid" aria-label="Spending summary">
+        <article class="stat-card featured"><div class="stat-top"><span class="stat-label">SPENT THIS MONTH</span><span class="stat-icon violet">↗</span></div><div class="stat-value" id="monthSpent">KES 0</div><div class="stat-foot"><span class="dot dot-violet"></span><span id="monthCount">0 expenses recorded</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">SPENT TODAY</span><span class="stat-icon teal">◷</span></div><div class="stat-value" id="todaySpent">KES 0</div><div class="stat-foot muted" id="todayCount">No expenses today</div></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">DAILY AVERAGE</span><span class="stat-icon amber">⌁</span></div><div class="stat-value" id="dailyAverage">KES 0</div><div class="stat-foot muted" id="averageCaption">Across this month</div></article>
+      </section>
+      <section class="dashboard-grid">
+        <article class="panel category-panel" id="insights"><div class="panel-heading"><div><div class="eyebrow">WHERE IT GOES</div><h2>Spending by category</h2></div><span class="pill" id="categoryPeriod">THIS MONTH</span></div><div id="categoryChart" class="category-chart"><div class="empty-state small-empty">Add your first expense to see your breakdown.</div></div></article>
+        <article class="panel budget-panel"><div class="panel-heading"><div><div class="eyebrow">MONTHLY LIMIT</div><h2>Your budget</h2></div><button class="text-button" id="editBudget" type="button">Edit budget</button></div><div class="budget-amount"><strong id="budgetSpent">KES 0</strong><span id="budgetLimit">of KES 0</span></div><div class="progress-track"><div class="progress-fill" id="budgetProgress"></div></div><div class="budget-foot"><span id="budgetStatus">Set a limit to track your pace.</span><strong id="budgetPercent">—</strong></div><div class="budget-tip"><span>✦</span><p id="budgetTip">A small habit today can make next month easier.</p></div></article>
+      </section>
+      <section class="panel transactions-panel" id="transactions">
+        <div class="panel-heading transactions-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Recent transactions</h2></div><div class="transaction-tools"><button class="button ghost" id="exportCsv" type="button">↓ <span>CSV</span></button><button class="button ghost" id="exportJson" type="button">↓ <span>Backup</span></button><button class="button ghost" id="importJson" type="button">↑ <span>Restore</span></button><button class="button primary" id="openAdd" type="button">＋ <span>Add expense</span></button></div></div>
+        <div class="filters"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search expenses…" autocomplete="off"></label><label class="select-wrap"><span class="sr-only">Filter by category</span><select id="categoryFilter"><option value="all">All categories</option></select></label><label class="select-wrap"><span class="sr-only">Filter by date range</span><select id="rangeFilter"><option value="month">This month</option><option value="all">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></label><button class="text-button clear-filter" id="clearFilters" type="button">Clear</button></div>
+        <div class="transaction-list" id="transactionList" aria-live="polite"><div class="empty-state"><div class="empty-art">↗</div><strong>No expenses yet</strong><p>Add an expense to start seeing your money clearly.</p><button class="button primary" id="emptyAdd" type="button">＋ Add your first expense</button></div></div>
+        <div class="list-footer"><span id="resultCount">Showing 0 transactions</span><span>Amounts in Kenyan shillings (KES)</span></div>
+      </section>
+      <footer class="app-footer"><span>Made for clarity, not complexity.</span><span>BloodBudget <b>·</b> Local-first experiment</span></footer>
+    </main>
+  </div>
+  <dialog class="modal" id="expenseDialog" aria-labelledby="dialogTitle">
+    <form id="expenseForm" class="modal-card">
+      <div class="modal-head"><div><div class="eyebrow">TRANSACTION DETAILS</div><h2 id="dialogTitle">Add an expense</h2></div><button class="icon-button close-modal" type="button" data-close="expenseDialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="expenseId">
+      <label class="field-label" for="expenseAmount">Amount <span>Required</span></label>
+      <div class="amount-input"><span>KES</span><input id="expenseAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
+      <div class="form-row"><label class="field"><span class="field-label">Category</span><select id="expenseCategory" required></select></label><label class="field"><span class="field-label">Date</span><input id="expenseDate" type="date" required></label></div>
+      <label class="field"><span class="field-label">What was it for? <em>Optional</em></span><input id="expenseNote" type="text" maxlength="80" placeholder="e.g. Lunch with friends"></label>
+      <div class="form-error" id="formError" role="alert"></div>
+      <div class="modal-actions"><button class="button ghost" type="button" data-close="expenseDialog">Cancel</button><button class="button primary" type="submit" id="saveExpense">Save expense</button></div>
+    </form>
+  </dialog>
+  <dialog class="modal compact-modal" id="budgetDialog" aria-labelledby="budgetDialogTitle">
+    <form id="budgetForm" class="modal-card"><div class="modal-head"><div><div class="eyebrow">MONTHLY SPENDING PLAN</div><h2 id="budgetDialogTitle">Set your budget</h2></div><button class="icon-button close-modal" type="button" data-close="budgetDialog" aria-label="Close">×</button></div><label class="field-label" for="budgetInput">Monthly limit (KES)</label><div class="amount-input"><span>KES</span><input id="budgetInput" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 25000"></div><p class="helper-text">Leave it at 0 to remove your monthly limit. Your budget is saved in this browser.</p><div class="form-error" id="budgetError" role="alert"></div><div class="modal-actions"><button class="button ghost" type="button" data-close="budgetDialog">Cancel</button><button class="button primary" type="submit">Save budget</button></div></form>
+  </dialog>
+  <dialog class="modal compact-modal" id="importDialog" aria-labelledby="importDialogTitle"><form id="importForm" class="modal-card"><div class="modal-head"><div><div class="eyebrow">RESTORE A BACKUP</div><h2 id="importDialogTitle">Import backup</h2></div><button class="icon-button close-modal" type="button" data-close="importDialog" aria-label="Close">×</button></div><p class="helper-text">Choose a BloodBudget JSON backup. You can merge its expenses with the ones already on this device.</p><label class="field"><span class="field-label">Backup file</span><input id="backupFile" type="file" accept="application/json,.json" required></label><div class="form-error" id="importError" role="alert"></div><div class="modal-actions"><button class="button ghost" type="button" data-close="importDialog">Cancel</button><button class="button primary" type="submit">Import backup</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
